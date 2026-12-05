@@ -185,7 +185,7 @@ function calcInfectionRatio(rgbCrop) {
 // ---------- Model helpers ----------
 function toTensor(rgbCrop) {
   const r = new cv.Mat();
-  cv.resize(rgbCrop, r, new cv.Size(224, 224), 0, 0, cv.INTER_AREA);
+  cv.resize(rgbCrop, r, new cv.Size(224, 224), 0, 0, cv.INTER_LINEAR);
   const d = r.data, out = new Float32Array(3 * 224 * 224), P = 224 * 224;
   for (let i = 0; i < P; i++)
     for (let c = 0; c < 3; c++)
